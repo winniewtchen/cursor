@@ -1,0 +1,372 @@
+/* CSS Variables for consistent theming */
+:root {
+    --text-color: #ffffff;
+    --h1-font-size: 109px;
+    --h1-line-height: 100px;
+    --sub-header-font-size: 30px;
+    --sub-header-line-height: 100px;
+    --desc-font-size: 18px;
+    --desc-line-height: 29px;
+    --cta-font-size: 18px;
+    --cta-line-height: 29px;
+    --panel-bg-color: #171e20;
+    --primary-color: #00c6ff;
+    --desc-color: #878787;
+    --card-footer-bg-color: #13191b;
+    --stroke-color: #2e373a;
+    --rounded: 86px;
+    --space-0: 0;
+    --space-200: 8px;
+    --space-600: 24px;
+    --space-1200: 48px;
+    --custom-gap: 38px;
+    --corner-extra-small: 4px;
+    --corner-none: 0;
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Consolas', monospace;
+    background-color: #0E1316;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 100%; /* Fluid width for mobile */
+    margin: 0 auto;
+    padding: 0 20px; /* Add some padding for mobile */
+}
+
+/* Card */
+.card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border-radius: var(--corner-extra-small);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Header */
+.card-header {
+    background-color: var(--panel-bg-color);
+    padding: var(--space-600);
+    color: var(--text-color);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 0; /* Container line-height from Figma */
+}
+
+.card-title {
+    font-size: var(--h1-font-size);
+    line-height: normal;
+    margin-bottom: var(--space-200);
+    width: 100%;
+}
+
+.card-subtitle {
+    font-size: var(--sub-header-font-size);
+    line-height: normal;
+    width: 100%;
+}
+
+/* Card Footer */
+.card-footer {
+    background-color: var(--card-footer-bg-color);
+    padding: var(--space-600);
+    border-radius: 0 0 var(--corner-extra-small) var(--corner-extra-small);
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1200);
+    width: 100%;
+}
+
+/* Card Left Section */
+.card-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1200);
+    width: 100%;
+}
+
+/* Shimmer Circle Container */
+.shimmer-circle-container {
+    width: 95px;
+    height: 95px;
+    align-self: flex-start;
+    position: relative;
+    margin-bottom: var(--space-1200);
+}
+
+/* Shimmer Circle */
+.shimmer-circle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #00C6FF, #0066CC, #004499);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 198, 255, 0.3);
+}
+
+/* Shimmer Overlay Animation */
+.shimmer-overlay {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.2) 20%,
+        rgba(255, 255, 255, 0.8) 50%,
+        rgba(255, 255, 255, 0.2) 80%,
+        transparent 100%
+    );
+    animation: shimmer 2s infinite;
+    animation-timing-function: cubic-bezier(0.38, 0.55, 0.34, 0.95);
+}
+
+/* Shimmer Animation Keyframes */
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* SVG Container */
+.svg-container {
+    width: 95px;
+    height: 95px;
+    align-self: flex-start;
+}
+
+.svg-container svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Card Description */
+.card-description {
+    color: var(--desc-color);
+    font-size: var(--desc-font-size);
+    line-height: 29px; /* Exact line height from Figma */
+    font-weight: 400;
+    width: 100%;
+    min-width: fit-content;
+}
+
+/* CTA Button */
+.cta-button {
+    width: 100%;
+    background-color: var(--panel-bg-color);
+    border-radius: var(--rounded);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 6px solid var(--stroke-color);
+    border-radius: var(--rounded);
+    pointer-events: none;
+}
+
+.cta-btn {
+    width: 100%;
+    padding: var(--space-200) var(--space-600);
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-200);
+    min-height: 48px;
+}
+
+.cta-text {
+    color: var(--text-color);
+    font-size: var(--cta-font-size);
+    line-height: 29px; /* Exact line height from Figma */
+    font-weight: 400;
+    white-space: pre;
+}
+
+/* Hover effects */
+.cta-btn:hover {
+    background-color: rgba(0, 198, 255, 0.1);
+    transition: background-color 0.3s ease;
+}
+
+.cta-btn:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+}
+
+/* Tablet Styles (789px and up) */
+@media (min-width: 789px) {
+    .container {
+        max-width: 600px;
+        padding: 0; /* Remove padding for tablet */
+    }
+    
+    /* Increased padding for tablet */
+    .card-header {
+        padding: var(--space-1200);
+    }
+    
+    .card-footer {
+        padding: var(--space-1200);
+    }
+    
+    .card-content {
+        flex-direction: column;
+        gap: 38px; /* Custom gap from Figma */
+    }
+    
+    /* SVG and description now side-by-side */
+    .card-left {
+        flex-direction: row;
+        gap: 38px; /* Custom gap from Figma */
+        align-items: center;
+        width: 100%;
+    }
+    
+    /* Shimmer circle adjustments for tablet */
+    .shimmer-circle-container {
+        flex-shrink: 0;
+        width: 95px;
+        height: 95px;
+        margin-bottom: 0;
+    }
+    
+    /* SVG container adjustments */
+    .svg-container {
+        flex-shrink: 0;
+        width: 95px;
+        height: 95px;
+    }
+    
+    /* Description text adjustments */
+    .card-description {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+    }
+    
+    .cta-button {
+        width: 100%;
+        align-self: stretch;
+    }
+}
+
+/* Desktop Styles (1280px and up) */
+@media (min-width: 1280px) {
+    .container {
+        max-width: 1600px;
+    }
+    
+    .card {
+        flex-direction: column; /* Keep as column for desktop */
+        max-height: none; /* Remove height constraint */
+    }
+    
+    .card-header {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .card-footer {
+        flex: none; /* Don't make footer flex */
+        display: block; /* Reset to block */
+    }
+    
+    /* Desktop layout changes - following Figma exactly */
+    .card-content {
+        width: 100%;
+        height: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0; /* Remove gap for desktop */
+    }
+    
+    /* SVG and description remain side-by-side */
+    .card-left {
+        flex: 1;
+        flex-direction: row;
+        gap: var(--custom-gap);
+        align-items: center;
+        justify-content: flex-start;
+    }
+    
+    /* Shimmer circle adjustments for desktop */
+    .shimmer-circle-container {
+        flex-shrink: 0;
+        width: 95px;
+        height: 95px;
+        margin-bottom: 0;
+    }
+    
+    /* SVG container adjustments */
+    .svg-container {
+        flex-shrink: 0;
+        width: 95px;
+        height: 95px;
+    }
+    
+    /* Description text adjustments */
+    .card-description {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+    }
+    
+    /* CTA button positioned on the right */
+    .cta-button {
+        width: auto;
+        flex-shrink: 0;
+        align-self: center;
+    }
+}
+
+/* Large Desktop Styles (1600px and up) */
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1600px; /* Keep the same max-width as desktop */
+    }
+    
+    /* Maintain desktop design - no additional changes needed */
+}
